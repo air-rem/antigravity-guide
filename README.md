@@ -77,7 +77,7 @@
 
 Google 风控看的是登录环境。**共享 IP、被大量标记的机房 IP、频繁跳区的线路**，都容易被判定为可疑登录，于是反复弹扫码。换成一条 **IP 纯净、晚高峰稳定、落地固定** 的线路，弹码概率通常会明显下降——这不是玄学，是把「可疑信号」从源头去掉。
 
-怎么判断一条线路干不干净？别只靠感觉，看**实测延迟、丢包、晚高峰稳定性**。具体的节点选择标准、测速对比与 TUN 全局配置，整理在了[主站的网络配置教程](https://guide.rtxk.us/?p=539)里。
+怎么判断一条线路干不干净？别只靠感觉，看**实测延迟、丢包、晚高峰稳定性**。具体的节点选择标准、测速对比与 TUN 全局配置，整理在了[网络配置笔记](docs/network-config.md)里（主站完整图文见 <https://guide.rtxk.us/?p=539>）。
 
 > 补充：即便验证过了，正常使用 Antigravity 还需要 **IP 在支持地区 + 开启 TUN 全局 + 账号归属地非中国**。线路是地基，地基不稳，后面每一步都晃。
 
@@ -108,7 +108,7 @@ Google 风控看的是登录环境。**共享 IP、被大量标记的机房 IP�
 ## 五、FAQ 常见问题
 
 **Q1：为什么我换了设备还是一直弹码？**
-八成是网络环境的问题。IP 乱跳、机房 IP 被标记、线路不干净都会持续触发验证——先把线路换成干净稳定的，再看[网络配置教程](https://guide.rtxk.us/?p=539)对照排查。
+八成是网络环境的问题。IP 乱跳、机房 IP 被标记、线路不干净都会持续触发验证——先把线路换成干净稳定的，再看[网络配置笔记](docs/network-config.md)对照排查。
 
 **Q2：过了验证就能正常用 Antigravity 吗？**
 验证只是第一步，还需要 **IP 在支持地区 + 开 TUN 全局 + 账号归属地非中国**。完整配置见[主站教程](https://guide.rtxk.us/tutorial/antigravity/antigravity-qr-verify.html)。
@@ -123,12 +123,15 @@ Google 这轮风控升级后，这类国际短号的短信通道对国内号和�
 
 ## 相关笔记
 
-- [Google Antigravity 是什么 + 下载安装 + 中文汉化 保姆级教程](https://guide.rtxk.us/?p=538)
-- [Antigravity 国内使用：代理 / TUN 模式 / 节点配置全攻略](https://guide.rtxk.us/?p=539)
-- [Antigravity 账号资格「not eligible」与地区限制怎么解决](https://guide.rtxk.us/tutorial/antigravity-not-eligible-region.html)
-- [Antigravity 免费额度用完怎么办？配额机制与 5 个解法](https://guide.rtxk.us/?p=541)
+本仓库已把主站系列教程整理成独立文档，建议优先看**仓库内版本**（彼此交叉链接、便于对照）；每篇都附主站高清图文版：
 
-> 本仓库其它排障速查见 [`docs/troubleshooting.md`](docs/troubleshooting.md)。
+- 📘 [Antigravity 是什么 · 下载安装 · 中文汉化](docs/what-is-antigravity.md) · 主站图文 <https://guide.rtxk.us/?p=538>
+- 🌐 [国内使用：代理 / TUN 模式 / 节点配置全攻略](docs/network-config.md) · 主站图文 <https://guide.rtxk.us/?p=539>
+- 🪪 [账号资格「not eligible」与地区限制怎么解决](docs/not-eligible-region.md) · [主站图文](https://guide.rtxk.us/tutorial/antigravity-not-eligible-region.html)
+- 📊 [免费额度用完怎么办？配额机制与 5 个解法](docs/quota-free-limits.md) · 主站图文 <https://guide.rtxk.us/?p=541>
+- 📱 [扫码验证 · 一步步实操详解](docs/qr-verify-guide.md)（本文的实操配套） · [主站图文](https://guide.rtxk.us/tutorial/antigravity/antigravity-qr-verify.html)
+
+> 全部文档导航见 [`docs/`](docs/README.md)；报错速查见 [`docs/troubleshooting.md`](docs/troubleshooting.md)。
 
 ---
 
