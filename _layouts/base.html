@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign ptitle = page.title -%}
+{%- if page.layout == 'doc' -%}
+  {%- for g in site.data.docs.groups -%}{%- for it in g.items -%}{%- if page.url == it.url -%}{%- assign ptitle = it.title -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- endif -%}
+<title>{% if ptitle %}{{ ptitle }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% if ptitle %}{{ ptitle }} · {% endif %}{{ site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="nav" id="top">
+  <div class="container nav-inner">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true"></span><b>Antigravity</b>&nbsp;中文指南</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}#docs">文档</a>
+      <a href="{{ '/' | relative_url }}#group-verify">扫码验证</a>
+      <a href="{{ '/' | relative_url }}#about">关于</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn accent sm" href="https://guide.rtxk.us" target="_blank" rel="noopener">花渡完整教程</a>
+      <a class="gh" href="https://github.com/air-rem/antigravity-guide" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.575.106.785-.25.785-.556 0-.274-.01-1-.015-1.965-3.196.695-3.87-1.54-3.87-1.54-.523-1.33-1.276-1.684-1.276-1.684-1.043-.713.08-.699.08-.699 1.153.081 1.76 1.184 1.76 1.184 1.025 1.757 2.69 1.25 3.345.956.104-.743.401-1.25.73-1.538-2.552-.29-5.236-1.276-5.236-5.68 0-1.255.448-2.28 1.183-3.084-.119-.29-.513-1.46.112-3.043 0 0 .965-.309 3.163 1.178a11 11 0 0 1 5.76 0c2.196-1.487 3.16-1.178 3.16-1.178.626 1.583.232 2.753.114 3.043.737.804 1.182 1.83 1.182 3.084 0 4.415-2.688 5.386-5.248 5.67.413.355.78 1.056.78 2.13 0 1.538-.014 2.778-.014 3.157 0 .308.207.667.79.554A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{{ content }}
+</main>
+
+<footer class="footer" id="about">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true"></span><b>Antigravity</b>&nbsp;中文指南</a>
+        <p>社区整理的中文使用与排障笔记，与 Google / Antigravity 官方无隶属关系。</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">导航</div>
+        <a href="{{ '/' | relative_url }}#group-verify">扫码验证</a>
+        <a href="{{ '/' | relative_url }}#group-setup">上手与网络</a>
+        <a href="{{ '/' | relative_url }}#group-account">账号与额度</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">资源</div>
+        <a href="https://github.com/air-rem/antigravity-guide" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/air-rem/antigravity-guide/issues" target="_blank" rel="noopener">提交 Issue</a>
+        <a href="https://guide.rtxk.us" target="_blank" rel="noopener">花渡完整教程</a>
+      </div>
+    </div>
+    <p class="footer-disclaimer">本项目为社区独立整理的第三方中文指南，与 Google / Antigravity 官方 <b>无隶属或背书关系</b>；「Antigravity」「Google」「Gemini」等商标归各自权利人所有。内容综合自实测与公开资料，<b>仅供学习参考</b>；账号与网络相关操作存在风险，请遵守相关服务条款与当地法律法规，<b>自行判断、注意备份、风险自负</b>，并以官网与实际界面为准。</p>
+    <div class="footer-bottom">
+      <span>© 2026 antigravity-guide · MIT License</span>
+      <span>中文教程与持续更新：<a href="https://guide.rtxk.us" target="_blank" rel="noopener">花渡站</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

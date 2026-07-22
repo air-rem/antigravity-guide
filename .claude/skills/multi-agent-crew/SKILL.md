@@ -15,16 +15,16 @@ description: 本项目的多智能体分工协作约定。当用户要求「多 
 | :-- | :-- | :-- | :-- |
 | **Claude · 设计** | 需求澄清、方案设计、架构与目录规划、任务拆解、评审把关、最终汇总 | 主循环 Claude 本体；或 `Plan` / `general-purpose` agent；可挂 `architect` / `api-designer` / `brainstorming` 技能 | 由 Claude 主导编排，是"总设计师 + 总集成" |
 | **Codex · 干活** | 具体实现、写代码、重构、跑测试、批量改动、疑难根因排查 | `subagent_type: "codex:codex-rescue"`；或 Skill `/codex:rescue` | 交给 Codex 做重体力实现与验证 |
-| **"Antigravity" · 美化/样式** | 前端 UI、CSS/样式、页面视觉、组件美化、web 页面排版与动效 | `general-purpose` agent 挂 `awesome-design-md`（存在 DESIGN.md 时）或 `super-frontend` / `frontend-design` 技能 | ⚠️ **环境中没有名为 Antigravity 的子 agent**（那是 IDE）。"美化"这一路由由前端设计 agent 承担，或在 Antigravity IDE 里人工完成 |
+| **Antigravity（别名 agy）· UI 设计/审计** | UI/UX 设计、页面样式与品牌视觉、设计规范 DESIGN.md、以及实现后的 UI / 可访问性审计 | `subagent_type: "antigravity"`（全局自定义 agent，定义在 `~/.claude/agents/antigravity.md`，内部挂 `frontend-design` / `awesome-design-md` 技能） | ✅ 已定义为**真实子 agent**。注意：**新建的自定义 agent 需新开 session 才会被 Agent 工具识别**；同一 session 内可临时用 `general-purpose` 挂前端技能等价承担 |
 
-> **一句话本质：Claude 出图纸、Codex 砌墙、前端 agent 刷漆。** Claude 始终是编排者与集成者，另两路是被它派发和验收的执行者。
+> **一句话本质：Claude 出图纸并验收、Antigravity(agy) 做 UI 设计与审计、Codex 实现落地。** Claude 始终是编排者与集成者，另两路是被它派发和验收的执行者。
 
 ## 二、标准编排流程
 
 1. **设计先行（Claude）**：先澄清需求、产出方案与任务清单（复杂需求先走 `brainstorming` / `architect`）。**没有设计不开工。**
 2. **拆分派发**：把任务拆成"实现类"与"样式类"两条线：
    - 实现类 → 派 `codex:codex-rescue`；
-   - 样式/美化类 → 派挂前端技能的 `general-purpose` agent。
+   - UI 设计 / 样式 / 审计类 → 派 `antigravity` agent（新 session 生效前用 `general-purpose` 挂前端技能等价承担）。
 3. **并发执行**：两条线**互不依赖时同一条消息内并发派发**（多个 Agent 工具调用一次发出），最大化并行。有依赖（美化依赖实现产物）时用流水线：先实现，产物出来再美化。
 4. **验收集成（Claude）**：Claude 收集各 agent 产出，做一致性/质量校对（可挂 `code-reviewer`），冲突处修正，最后统一汇总给用户。
 

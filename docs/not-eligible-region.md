@@ -1,3 +1,6 @@
+---
+layout: doc
+---
 <div align="center">
 
 <img src="https://guide.rtxk.us/wp-content/uploads/2026/07/d09ac3b546e87a2.png" alt="Google Antigravity 账号资格与地区限制排障笔记" width="720"/>

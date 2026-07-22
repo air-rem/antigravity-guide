@@ -1,3 +1,6 @@
+---
+layout: doc
+---
 <div align="center">
 
 <img src="https://guide.rtxk.us/wp-content/uploads/2026/07/d09ac3b546e87a2.png" alt="Antigravity 代理 / TUN 模式 / 节点配置全攻略" width="720"/>

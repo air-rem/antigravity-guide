@@ -1,3 +1,7 @@
+---
+layout: doc
+permalink: /qr-verify/
+---
 <div align="center">
 
 <img src="https://guide.rtxk.us/wp-content/uploads/2026/07/00a928a977cfaad.png" alt="Google Antigravity 扫码验证排障笔记" width="720"/>

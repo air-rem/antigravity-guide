@@ -1,3 +1,6 @@
+---
+layout: doc
+---
 <div align="center">
 
 <img src="https://guide.rtxk.us/wp-content/uploads/2026/07/d09ac3b546e87a2.png" alt="Google Antigravity 是什么 · 下载安装 · 中文汉化" width="720"/>

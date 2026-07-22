@@ -1,0 +1,49 @@
+groups:
+  - id: verify
+    name: 扫码验证
+    emoji: "📱"
+    desc: 弹码的原理与一步步实操
+    items:
+      - url: /qr-verify/
+        title: 扫码验证 · 原理篇
+        desc: 为什么弹码·为什么扫了没用·根子在哪
+        icon: "🔍"
+      - url: /docs/qr-verify-guide/
+        title: 扫码验证 · 实操详解
+        desc: 自检·决策图·六种解法·逐条排查
+        icon: "📱"
+  - id: setup
+    name: 上手与网络
+    emoji: "🚀"
+    desc: 装好、连上、用起来
+    items:
+      - url: /docs/what-is-antigravity/
+        title: 是什么 · 下载安装 · 汉化
+        desc: 定位·三平台安装·登录·一键中文
+        icon: "🚀"
+      - url: /docs/network-config/
+        title: 代理 / TUN / 节点配置
+        desc: 为何必须走 TUN·客户端配置·挑干净线路
+        icon: "🌐"
+  - id: account
+    name: 账号与额度
+    emoji: "🪪"
+    desc: 资格、地区与免费配额
+    items:
+      - url: /docs/not-eligible-region/
+        title: not eligible 与地区限制
+        desc: 资格/地区成因·改归属地·三方一致
+        icon: "🪪"
+      - url: /docs/quota-free-limits/
+        title: 免费额度与配额机制
+        desc: 配额怎么算·429·5 个解法
+        icon: "📊"
+  - id: ref
+    name: 排障速查
+    emoji: "🧭"
+    desc: 报错对号入座
+    items:
+      - url: /docs/troubleshooting/
+        title: 常见报错速查表
+        desc: 登录/网络/使用类现象→原因→处理
+        icon: "🧭"

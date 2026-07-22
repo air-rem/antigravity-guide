@@ -1,0 +1,52 @@
+---
+layout: base
+---
+<section class="hero container" id="hero">
+  <div class="hero-main">
+    <div class="eyebrow">// GOOGLE ANTIGRAVITY · 中文指南 v1</div>
+    <h1 class="hero-title">反重力扫码验证与<br>国内使用，一次讲透</h1>
+    <p class="hero-sub">7 篇结构化文档，覆盖扫码验证、下载安装与汉化、代理 / TUN 网络、账号资格与地区、免费配额与报错速查。依据实测与官方机制整理，持续更新。</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#docs">浏览文档</a>
+      <a class="btn accent" href="https://guide.rtxk.us" target="_blank" rel="noopener">访问花渡完整教程 →</a>
+    </div>
+  </div>
+  <aside class="hero-index" aria-label="内容速览">
+    <div class="hero-index-top"><span>内容速览</span><span class="mono">{% assign total = 0 %}{% for g in site.data.docs.groups %}{% assign total = total | plus: g.items.size %}{% endfor %}{{ total }} 篇</span></div>
+    {% for g in site.data.docs.groups %}
+    <a class="hero-index-row" href="#group-{{ g.id }}"><span class="hi-name">{{ g.emoji }} {{ g.name }}</span><span class="leader" aria-hidden="true"></span><span class="mono">{{ g.items.size }} 篇 →</span></a>
+    {% endfor %}
+  </aside>
+</section>
+
+<section class="section container" id="docs">
+  <div class="eyebrow">// 文档目录</div>
+  {% for g in site.data.docs.groups %}
+  <div class="doc-group" id="group-{{ g.id }}">
+    <div class="group-head">
+      <span class="group-name">{{ g.emoji }} {{ g.name }}</span>
+      <span class="group-desc">{{ g.desc }}</span>
+      <span class="mono group-count">{{ g.items.size }} 篇</span>
+    </div>
+    <div class="card-grid grid-{{ g.items.size }}">
+      {% for it in g.items %}
+      <a class="card" href="{{ it.url | relative_url }}">
+        <span class="card-ico" aria-hidden="true">{{ it.icon }}</span>
+        <span class="card-title">{{ it.title }}</span>
+        <span class="card-desc">{{ it.desc }}</span>
+        <span class="card-read">阅读 →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="section container" id="huadu">
+  <div class="promo-banner">
+    <div class="eyebrow accent-eye">// 更进一步</div>
+    <h2>想要带高清截图的完整图文版？</h2>
+    <p>花渡站汇集了每一步的高清截图与持续更新的实战经验，遇到新情况也会第一时间在那里更新。</p>
+    <a class="btn accent lg" href="https://guide.rtxk.us" target="_blank" rel="noopener">前往花渡完整教程 →</a>
+  </div>
+</section>

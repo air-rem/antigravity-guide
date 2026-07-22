@@ -1,0 +1,25 @@
+title: Google Antigravity · 中文使用与排障指南
+description: Google Antigravity（反重力）中文使用与排障指南：扫码验证、下载安装与汉化、代理 / TUN 网络配置、账号资格与地区、免费配额、报错速查。
+url: https://air-rem.github.io
+baseurl: /antigravity-guide
+lang: zh-CN
+
+markdown: kramdown
+kramdown:
+  parse_block_html: true
+  input: GFM
+
+permalink: pretty
+
+plugins:
+  - jekyll-relative-links
+
+relative_links:
+  enabled: true
+  collections: false
+
+exclude:
+  - docs/README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock

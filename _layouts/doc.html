@@ -1,0 +1,28 @@
+---
+layout: base
+---
+<div class="doc-wrap container">
+  <article class="doc-content prose">
+    {{ content }}
+  </article>
+
+  <aside class="doc-aside" aria-label="侧栏">
+    <div class="promo-card">
+      <div class="eyebrow accent-eye">// 更进一步</div>
+      <div class="promo-card-title">📖 花渡完整教程</div>
+      <p>带高清截图的完整图文步骤，与持续更新的实战经验。</p>
+      <a class="btn accent" href="https://guide.rtxk.us" target="_blank" rel="noopener">前往花渡 →</a>
+    </div>
+
+    <nav class="aside-nav" aria-label="全部文档">
+      <div class="aside-nav-title">全部文档</div>
+      {% for g in site.data.docs.groups %}
+      <div class="aside-group">{{ g.emoji }} {{ g.name }}</div>
+      {% for it in g.items %}
+      <a class="aside-link{% if page.url == it.url %} active{% endif %}" href="{{ it.url | relative_url }}">{{ it.title }}</a>
+      {% endfor %}
+      {% endfor %}
+      <a class="aside-home" href="{{ '/' | relative_url }}">← 返回首页</a>
+    </nav>
+  </aside>
+</div>
