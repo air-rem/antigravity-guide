@@ -29,12 +29,12 @@ permalink: /qr-verify/
 **把各家大模型的订阅额度，统一成同一个 API 端点。** 不改代码、不换客户端，只替换一行 Base URL——Claude、GPT、Gemini、Grok、Antigravity 等 **6+ 模型共用一把 `sk-` 密钥**。官方 CLI 原生直连、全程流式不缓冲、后端多账号池调度；邮箱注册几十秒完成，**注册即送体验额度**。
 
 ```bash
-export ANTHROPIC_BASE_URL=https://ai.svtun.cn
+export ANTHROPIC_BASE_URL=https://你的专属端点
 export ANTHROPIC_AUTH_TOKEN=sk-你的密钥
 claude
 ```
 
-OpenAI 兼容客户端（Codex CLI / Cherry Studio / NextChat / OpenAI SDK）Base URL 用 `https://ai.svtun.cn/v1`。
+OpenAI 兼容客户端（Codex CLI / Cherry Studio / NextChat / OpenAI SDK）Base URL 用 `https://你的专属端点/v1`。
 
 👉 [Leonis AI · 免费注册领体验额度 ↗](https://i.rtxk.us/i/r37kbkg) · [cc-switch 接入教程 ↗](https://guide.rtxk.us/tutorial/ai-coding/leonis-ai-cc-switch-guide.html)
 
