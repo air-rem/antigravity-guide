@@ -171,6 +171,8 @@ Antigravity 支持 **Windows / macOS / Linux** 三平台。下表是官方与社
 
 ---
 
+{% include leonis-promo.html title="装好了、登录了、网络也通了——模型额度从哪来？" desc="工具配到这一步就算跑起来了，接下来缺的是模型。如果你也在用 Claude Code、Codex CLI 这类官方命令行，Leonis AI 中转站把各家大模型的订阅额度统一成同一个 API 端点：原生工具直连、不需要额外插件，只替换一行 Base URL；Claude、GPT、Gemini、Grok、Antigravity 等 6+ 模型共用一把 sk- 密钥，注册即送体验额度。" %}
+
 ## 八、常见报错速查
 
 | 现象 / 报错 | 大概率原因 | 处理思路 |

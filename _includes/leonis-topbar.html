@@ -1,0 +1,9 @@
+{%- comment -%} P2 · Leonis AI 顶部通栏（随页滚动、不吸顶；可关闭并记忆 7 天） {%- endcomment -%}
+<div class="leo-topbar" data-leonis-topbar>
+  <div class="container leo-topbar-inner">
+    <span class="leo-topbar-ico" aria-hidden="true">🦁</span>
+    <p class="leo-topbar-text"><b>Leonis AI 中转站</b> · {{ site.leonis.topbar_lead }}<span class="leo-hide-sm"> —— {{ site.leonis.topbar_tail }}</span></p>
+    <a class="leo-btn solid sm" href="{{ site.leonis.link }}" target="_blank" rel="noopener sponsored">免费注册 ↗</a>
+    <button class="leo-topbar-x" type="button" data-leonis-close="topbar" aria-label="关闭这条推广，7 天内不再显示">&times;</button>
+  </div>
+</div>

@@ -19,6 +19,27 @@ permalink: /qr-verify/
 
 </div>
 
+---
+
+**🦁 合作推荐 · Leonis AI 中转站 —— 一个端点，抵达所有模型**
+
+[![Leonis AI · 一个端点，抵达所有模型](https://img.shields.io/badge/🦁_Leonis_AI-一个端点，抵达所有模型-F7B441?style=for-the-badge&labelColor=9C5606)](https://i.rtxk.us/i/r37kbkg)
+[![免费注册领体验额度](https://img.shields.io/badge/免费注册-领体验额度-9C5606?style=for-the-badge)](https://i.rtxk.us/i/r37kbkg)
+
+**把各家大模型的订阅额度，统一成同一个 API 端点。** 不改代码、不换客户端，只替换一行 Base URL——Claude、GPT、Gemini、Grok、Antigravity 等 **6+ 模型共用一把 `sk-` 密钥**。官方 CLI 原生直连、全程流式不缓冲、后端多账号池调度；邮箱注册几十秒完成，**注册即送体验额度**。
+
+```bash
+export ANTHROPIC_BASE_URL=https://ai.svtun.cn
+export ANTHROPIC_AUTH_TOKEN=sk-你的密钥
+claude
+```
+
+OpenAI 兼容客户端（Codex CLI / Cherry Studio / NextChat / OpenAI SDK）Base URL 用 `https://ai.svtun.cn/v1`。
+
+👉 [Leonis AI · 免费注册领体验额度 ↗](https://i.rtxk.us/i/r37kbkg) · [cc-switch 接入教程 ↗](https://guide.rtxk.us/tutorial/ai-coding/leonis-ai-cc-switch-guide.html)
+
+---
+
 > 这份笔记只讲清「原理 + 思路」；带高清截图的**完整图文步骤**在[主站教程](https://guide.rtxk.us/tutorial/antigravity/antigravity-qr-verify.html)，遇到新情况也会在那里持续更新。
 
 ---

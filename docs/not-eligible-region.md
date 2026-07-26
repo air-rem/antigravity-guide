@@ -179,6 +179,8 @@ Google 判断的核心逻辑很朴素：**你"像不像"目标地区的一个正
 
 ---
 
+{% include leonis-promo.html title="资格 / 地区一时半会儿理不顺？也可以直接走 API 端点" desc="上面几种解法都在解「账号这条路」。如果你的主战场其实是 Claude Code、Codex CLI 这类官方命令行，走 API 端点是并行的另一条路——Leonis AI 中转站把各家大模型的订阅额度统一成同一个端点：不改代码、不换客户端，只替换一行 Base URL；Claude、GPT、Gemini、Grok、Antigravity 等 6+ 模型共用一把 sk- 密钥，注册即送体验额度。" %}
+
 ## 六、和"扫码二次验证"是两回事，但同根同源
 
 很多人把 **not eligible / 地区限制** 和登录时弹出的**扫码二次验证（device verification）**混为一谈，其实两者的"卡点"不同：

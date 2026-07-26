@@ -1,0 +1,54 @@
+{%- comment -%} P1 · Leonis AI 首页原生推荐区块（与站内其他 section 同级） {%- endcomment -%}
+<section class="section container" id="leonis" aria-labelledby="leonis-h">
+  <div class="eyebrow leo-eye">// 合作推荐 · AI 模型接入</div>
+  <div class="leo-hero">
+    <div class="leo-hero-head">
+      <span class="leo-mark" aria-hidden="true">🦁</span>
+      <div>
+        <h2 id="leonis-h">{{ site.leonis.hero_title }}</h2>
+        <p class="leo-hero-sub">{{ site.leonis.hero_sub }}</p>
+      </div>
+    </div>
+
+    <div class="leo-feats">
+      <div class="leo-feat">
+        <div class="leo-feat-t">原生工具直连</div>
+        <p>官方 CLI 直接用，不需要额外插件或魔改。</p>
+      </div>
+      <div class="leo-feat">
+        <div class="leo-feat-t">全程流式不缓冲</div>
+        <p>长回答边生成边吐字，不会卡到最后一次性蹦出来。</p>
+      </div>
+      <div class="leo-feat">
+        <div class="leo-feat-t">多账号池调度</div>
+        <p>后端多号轮询，单号被限流时自动顶上，稳定性更好。</p>
+      </div>
+      <div class="leo-feat">
+        <div class="leo-feat-t">一个密钥全模型</div>
+        <p>Claude、GPT、Gemini 共用一把 <code>sk-</code> 密钥，省心。</p>
+      </div>
+    </div>
+
+    <div class="leo-split">
+      <div class="leo-term">
+        <div class="leo-term-top">
+          <span class="leo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="leo-term-name">Claude Code · 换个端点就能跑</span>
+          <button class="leo-copy" type="button" data-leonis-copy>复制</button>
+        </div>
+        <pre>export <span class="k">ANTHROPIC_BASE_URL</span>=https://ai.svtun.cn
+export <span class="k">ANTHROPIC_AUTH_TOKEN</span>=sk-你的密钥
+claude
+<span class="c"># Codex CLI / OpenAI SDK 等 OpenAI 兼容客户端：</span>
+<span class="c"># Base URL 用 https://ai.svtun.cn/v1</span></pre>
+      </div>
+      <div>
+        <div class="leo-cta">
+          <a class="leo-btn solid lg" href="{{ site.leonis.link }}" target="_blank" rel="noopener sponsored">Leonis AI · 免费注册领体验额度 ↗</a>
+          <a class="leo-btn ghost" href="https://guide.rtxk.us/tutorial/ai-coding/leonis-ai-cc-switch-guide.html" target="_blank" rel="noopener sponsored">cc-switch 接入教程 ↗</a>
+        </div>
+        <p class="leo-note">// 邮箱注册几十秒完成 · 支持 cc-switch 一键导入</p>
+      </div>
+    </div>
+  </div>
+</section>

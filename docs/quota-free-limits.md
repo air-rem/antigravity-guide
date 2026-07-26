@@ -113,6 +113,8 @@ Antigravity 的配额，**不按「请求次数」或「代码行数」算，而
 
 ---
 
+{% include leonis-promo.html title="额度总在等回血？还有一条路：换个 API 端点" desc="上面 5 个解法都是围着「省着用、等回血」打转。如果你主要在 Claude Code、Codex CLI 里写代码，也可以直接走 API 端点——Leonis AI 中转站把各家大模型的订阅额度统一成同一个端点：官方 CLI 原生直连，不改代码、不换客户端，只替换一行 Base URL；Claude、GPT、Gemini、Grok、Antigravity 等 6+ 模型共用一把 sk- 密钥，后端多账号池轮询，注册即送体验额度。" %}
+
 ## 四、429 报错速查表
 
 | 现象 / 报错 | 含义 | 快速处理 |

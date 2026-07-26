@@ -1,0 +1,32 @@
+{%- comment -%}
+P3 · Leonis AI 右下悬浮窗
+- 桌面（≥1200px）：右下常驻收起态把手，点击展开卡片
+- 窄屏（<1200px）：圆形 FAB → 底部 sheet + 半透明遮罩
+- 延迟 3 秒出现；× 关闭后写 localStorage，7 天内不再展示（逻辑见 assets/js/leonis.js）
+{%- endcomment -%}
+<div class="leo-dock" data-leonis-dock hidden>
+  <button class="leo-dock-handle" type="button" data-leonis-toggle aria-expanded="false" aria-controls="leo-dock-panel" aria-label="展开 Leonis AI 中转站介绍">
+    <span aria-hidden="true">🦁</span><span class="leo-dock-handle-t">Leonis AI</span>
+  </button>
+  <div class="leo-dock-panel" id="leo-dock-panel" role="dialog" aria-label="Leonis AI 中转站">
+    <button class="leo-dock-x" type="button" data-leonis-close="dock" aria-label="关闭，7 天内不再显示">&times;</button>
+    <div class="leo-dock-body">
+      <div class="leo-dock-head">
+        <span class="leo-mark sm" aria-hidden="true">🦁</span>
+        <span class="leo-dock-title"><span class="leo-dock-kicker">// LEONIS AI 中转站</span>一个端点，抵达所有模型</span>
+      </div>
+      <p>把各家大模型的订阅额度，统一成同一个 API 端点。不改代码、不换客户端，只替换一行 Base URL。</p>
+      <div class="leo-term">
+        <div class="leo-term-top"><span class="leo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="leo-term-name">Claude Code</span><button class="leo-copy" type="button" data-leonis-copy>复制</button></div>
+        <pre><span class="k">ANTHROPIC_BASE_URL</span>=https://ai.svtun.cn
+<span class="k">ANTHROPIC_AUTH_TOKEN</span>=sk-你的密钥</pre>
+      </div>
+      <p>Claude、GPT、Gemini、Grok、Antigravity 等 6+ 模型共用一把 <code>sk-</code> 密钥；注册即送体验额度。</p>
+      <div class="leo-cta">
+        <a class="leo-btn solid" href="{{ site.leonis.link }}" target="_blank" rel="noopener sponsored">免费注册领体验额度 ↗</a>
+        <a class="leo-btn ghost sm" href="https://guide.rtxk.us/tutorial/ai-coding/leonis-ai-cc-switch-guide.html" target="_blank" rel="noopener sponsored">cc-switch 接入教程 ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="leo-scrim" data-leonis-scrim hidden></div>

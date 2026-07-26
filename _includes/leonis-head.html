@@ -1,0 +1,7 @@
+{%- comment -%}
+Leonis AI 推广位 · <head> 注入
+- 引入 leonis.css（在 style.css 之后，可安全覆盖 .prose 内排版）
+- 同步内联脚本读取 7 天关闭记忆，命中则给 <html> 打标记，避免顶部通栏闪一下再消失
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/leonis.css' | relative_url }}">
+<script>(function(){try{var t=parseInt(localStorage.getItem('leonis_dismiss_topbar'),10);if(t&&Date.now()-t<6048e5){document.documentElement.className+=' leo-no-topbar';}}catch(e){}})();</script>

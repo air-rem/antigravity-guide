@@ -1,0 +1,303 @@
+/* ============================================================
+   Leonis AI 中转站 · 全站推广位样式（P1 / P2 / P3 / P4 / P5）
+   ------------------------------------------------------------
+   设计原则：
+   1. 圆角 / 阴影 / 间距 / 字体 / 深浅色一律复用本站 style.css 的
+      设计令牌（--r-md / --shadow-md / --sp-* / --ink* / --surface*），
+      不引入外来风格、不改动任何既有选择器。
+   2. 与站内既有「花渡」引流位区分开：
+        花渡  = 纯色黄铜 --accent + 📖  （既有，保持不变）
+        Leonis = 金色渐变 + 🦁 + 终端代码卡（新增识别）
+      两者永不同框，颜色角色互不覆盖。
+   3. 本文件在 style.css 之后加载，故同特异性下可安全覆盖
+      .prose a / .prose pre 等文章内排版规则。
+   ============================================================ */
+
+:root{
+  /* Leonis 品牌金（取自狮子鬃毛渐变） */
+  --leo-g1:#F7B441;
+  --leo-g2:#EFA22B;
+  --leo-g3:#9C5606;
+  /* 完整三段渐变：仅用于装饰（色条 / 徽标底 / 把手），其上不承载文字 */
+  --leo-grad-full:linear-gradient(150deg,var(--leo-g1) 0%,var(--leo-g2) 52%,var(--leo-g3) 100%);
+  /* 按钮渐变：只取明亮两段 + 近黑墨字，浅深色下均达 AA（≈8:1） */
+  --leo-grad-btn:linear-gradient(135deg,var(--leo-g1) 0%,var(--leo-g2) 100%);
+  --leo-btn-ink:#2A1705;
+  --leo-ink:#9C5606;          /* 浅底文字色（对比度 ≈5.2:1） */
+  --leo-tint:#FFF6E6;         /* 浅底面：暖金，刻意区别于花渡 #F6EEE2 */
+  --leo-line:#F2DDB0;
+  --leo-glow:rgba(239,162,43,.35);
+  --leo-shadow:0 10px 30px rgba(156,86,6,.16);
+  /* 终端卡：深浅主题下均为深底，作为 Leonis 的签名元素 */
+  --leo-code-bg:#181510;
+  --leo-code-ink:#E8DCC4;
+  --leo-code-dim:#8B7E68;
+  --leo-code-key:#F7B441;
+  --leo-code-line:rgba(247,180,65,.22);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --leo-ink:#FFDA8C;        /* 深底提亮色（对比度 ≈12:1） */
+    --leo-tint:#241B0C;
+    --leo-line:#4B3714;
+    --leo-shadow:0 10px 30px rgba(0,0,0,.5);
+    --leo-code-bg:#12100B;
+  }
+}
+
+/* —— Leonis 按钮（a.leo-btn 提到 0,1,1 特异性以压过 .prose a） —— */
+a.leo-btn,button.leo-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2);
+  font-family:var(--font-sans); font-weight:700; font-size:15px; line-height:1;
+  height:46px; padding:0 20px; border:1px solid transparent; border-radius:var(--r-pill);
+  cursor:pointer; text-decoration:none; white-space:nowrap;
+  transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+a.leo-btn:hover,button.leo-btn:hover{text-decoration:none}
+a.leo-btn:active,button.leo-btn:active{transform:translateY(1px)}
+a.leo-btn.solid,button.leo-btn.solid{
+  background:var(--leo-grad-btn); color:var(--leo-btn-ink);
+  box-shadow:0 4px 14px var(--leo-glow);
+}
+a.leo-btn.solid:hover,button.leo-btn.solid:hover{color:var(--leo-btn-ink); box-shadow:0 8px 22px var(--leo-glow)}
+a.leo-btn.ghost,button.leo-btn.ghost{background:transparent; color:var(--leo-ink); border-color:var(--leo-line)}
+a.leo-btn.ghost:hover,button.leo-btn.ghost:hover{color:var(--leo-ink); background:color-mix(in srgb,var(--leo-g2) 14%,transparent)}
+a.leo-btn.sm,button.leo-btn.sm{height:34px; padding:0 14px; font-size:13px}
+a.leo-btn.lg,button.leo-btn.lg{height:52px; padding:0 26px; font-size:16px}
+
+/* —— 🦁 徽标 —— */
+.leo-mark{
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  width:44px; height:44px; border-radius:var(--r-md);
+  background:var(--leo-grad-full); font-size:22px; line-height:1;
+  box-shadow:var(--leo-shadow);
+}
+.leo-mark.sm{width:30px; height:30px; border-radius:var(--r-sm); font-size:16px; box-shadow:none}
+
+/* —— 终端代码卡（Leonis 签名元素；覆盖 .prose pre） —— */
+.leo-term{
+  background:var(--leo-code-bg); border:1px solid var(--leo-code-line);
+  border-radius:var(--r-md); overflow:hidden; box-shadow:var(--shadow-md);
+}
+.leo-term-top{
+  display:flex; align-items:center; gap:var(--sp-3);
+  padding:var(--sp-2) var(--sp-4); border-bottom:1px solid var(--leo-code-line);
+  font-family:var(--font-mono); font-size:var(--fs-eyebrow); color:var(--leo-code-dim);
+}
+.leo-dots{display:inline-flex; gap:5px; flex:0 0 auto}
+.leo-dots i{display:block; width:9px; height:9px; border-radius:50%; background:#3A342A}
+.leo-dots i:first-child{background:var(--leo-g2)}
+.leo-term-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.leo-term pre{
+  margin:0; padding:var(--sp-4); border:0; border-radius:0; background:none;
+  overflow-x:auto; font-family:var(--font-mono); font-size:13px; line-height:1.9;
+  color:var(--leo-code-ink); text-align:left;
+}
+.leo-term pre code{background:none; padding:0; color:inherit; font-size:inherit}
+.leo-term .k{color:var(--leo-code-key)}
+.leo-term .c{color:var(--leo-code-dim)}
+.leo-copy{
+  margin-left:auto; flex:0 0 auto; background:none; border:1px solid var(--leo-code-line);
+  color:var(--leo-code-key); border-radius:var(--r-sm); font-family:var(--font-mono);
+  font-size:12px; line-height:1; padding:5px 9px; cursor:pointer; transition:background .15s ease;
+}
+.leo-copy:hover{background:rgba(247,180,65,.12)}
+
+/* ============================================================
+   P2 · 顶部通栏（随页面滚动，不吸顶；置于 .nav 之前）
+   ============================================================ */
+.leo-no-topbar .leo-topbar{display:none}
+.leo-topbar{position:relative; background:var(--leo-tint); border-bottom:1px solid var(--leo-line)}
+.leo-topbar::before{content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--leo-grad-full)}
+.leo-topbar-inner{display:flex; align-items:center; gap:var(--sp-3); min-height:46px; padding-block:var(--sp-2)}
+.leo-topbar-ico{flex:0 0 auto; font-size:16px; line-height:1}
+.leo-topbar-text{
+  flex:1 1 auto; min-width:0; margin:0;
+  font-size:var(--fs-caption); line-height:1.5; color:var(--ink-2);
+}
+.leo-topbar-text b{color:var(--leo-ink); font-weight:700}
+.leo-topbar-x{
+  flex:0 0 auto; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center;
+  background:none; border:0; border-radius:var(--r-sm); cursor:pointer;
+  color:var(--ink-3); font-size:20px; line-height:1; font-family:var(--font-sans);
+}
+.leo-topbar-x:hover{background:color-mix(in srgb,var(--leo-g3) 12%,transparent); color:var(--ink)}
+
+/* ============================================================
+   P1 · 首页原生推荐区块
+   ============================================================ */
+.leo-hero{
+  position:relative; overflow:hidden;
+  background:var(--leo-tint); border:1px solid var(--leo-line);
+  border-radius:var(--r-lg); padding:clamp(var(--sp-5),5vw,var(--sp-7));
+}
+.leo-hero::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--leo-grad-full)}
+.eyebrow.leo-eye{color:var(--leo-ink)}
+.leo-hero-head{display:flex; align-items:flex-start; gap:var(--sp-4)}
+.leo-hero-head > div{min-width:0}
+.leo-hero h2{
+  font-size:var(--fs-h2); font-weight:700; color:var(--ink);
+  line-height:var(--lh-tight); margin:var(--sp-2) 0 var(--sp-3);
+}
+.leo-hero-sub{font-size:var(--fs-body-lg); color:var(--ink-2); margin:0; max-width:62ch}
+.leo-hero code,.leo-dock-body code,.leo-inline code{
+  font-family:var(--font-mono); font-size:.85em; background:var(--surface);
+  border:1px solid var(--leo-line); border-radius:4px; padding:.1em .4em; color:var(--leo-ink);
+}
+.leo-feats{
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--sp-4); margin:var(--sp-6) 0;
+}
+.leo-feat{
+  background:var(--surface); border:1px solid var(--leo-line);
+  border-radius:var(--r-md); padding:var(--sp-4); box-shadow:var(--shadow-sm);
+}
+.leo-feat-t{
+  display:flex; align-items:center; gap:var(--sp-2);
+  font-size:.9375rem; font-weight:600; color:var(--ink); margin-bottom:var(--sp-2);
+}
+.leo-feat-t::before{
+  content:""; flex:0 0 auto; width:8px; height:8px; border-radius:2px;
+  background:var(--leo-grad-full);
+}
+.leo-feat p{margin:0; font-size:var(--fs-caption); line-height:1.7; color:var(--ink-2)}
+.leo-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:var(--sp-5); align-items:center}
+.leo-cta{display:flex; flex-wrap:wrap; gap:var(--sp-3); align-items:center}
+.leo-split .leo-cta{flex-direction:column; align-items:stretch}
+.leo-note{
+  margin:var(--sp-4) 0 0; font-size:var(--fs-eyebrow); font-family:var(--font-mono);
+  color:var(--ink-3); letter-spacing:.02em;
+}
+
+/* ============================================================
+   P4 · 正文内嵌 Banner（出现在 .prose 内）
+   ============================================================ */
+.leo-inline{
+  position:relative; overflow:hidden; margin:2em 0;
+  background:var(--leo-tint); border:1px solid var(--leo-line);
+  border-radius:var(--r-md); padding:var(--sp-5) var(--sp-5) var(--sp-5) calc(var(--sp-5) + 4px);
+}
+.leo-inline::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--leo-grad-full)}
+.leo-inline-head{display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-3)}
+.leo-inline-eyebrow{
+  font-family:var(--font-mono); font-size:var(--fs-eyebrow); letter-spacing:.08em;
+  text-transform:uppercase; color:var(--leo-ink);
+}
+.leo-inline h4,.leo-inline .leo-inline-h{
+  font-size:1.0625rem; font-weight:700; color:var(--ink);
+  line-height:var(--lh-snug); margin:0 0 var(--sp-2);
+}
+.leo-inline p{margin:0 0 var(--sp-3); font-size:var(--fs-caption); line-height:1.75; color:var(--ink-2)}
+.leo-inline .leo-term{margin:var(--sp-4) 0}
+.leo-inline .leo-cta{margin-top:var(--sp-4)}
+
+/* ============================================================
+   P3 · 右下悬浮窗（桌面把手 + 卡片） / 移动 FAB + 底部 sheet
+   ============================================================ */
+.leo-dock[hidden],.leo-scrim[hidden]{display:none}
+.leo-dock{
+  position:fixed; right:20px; bottom:20px; z-index:60;
+  display:flex; flex-direction:column; align-items:flex-end; gap:var(--sp-3);
+}
+.leo-dock-handle{
+  display:inline-flex; align-items:center; gap:var(--sp-2);
+  height:44px; padding:0 18px; border:0; border-radius:var(--r-pill);
+  background:var(--leo-grad-btn); color:var(--leo-btn-ink);
+  font-family:var(--font-sans); font-size:14px; font-weight:700; line-height:1;
+  cursor:pointer; box-shadow:0 8px 24px var(--leo-glow);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.leo-dock-handle:hover{transform:translateY(-2px); box-shadow:0 12px 30px var(--leo-glow)}
+.leo-dock.is-open .leo-dock-handle{display:none}
+.leo-dock-panel{
+  display:none; position:relative; width:340px; max-width:calc(100vw - 40px);
+  background:var(--surface); border:1px solid var(--leo-line); border-radius:var(--r-lg);
+  box-shadow:var(--shadow-lg); overflow:hidden;
+}
+.leo-dock.is-open .leo-dock-panel{display:block}
+.leo-dock-panel::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--leo-grad-full)}
+.leo-dock-body{padding:var(--sp-5) var(--sp-4) var(--sp-4)}
+.leo-dock-head{display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-3); padding-right:28px}
+.leo-dock-title{font-size:1rem; font-weight:700; color:var(--ink); line-height:var(--lh-snug)}
+.leo-dock-kicker{display:block; font-family:var(--font-mono); font-size:var(--fs-eyebrow); color:var(--leo-ink); letter-spacing:.06em}
+.leo-dock-body p{margin:0 0 var(--sp-3); font-size:var(--fs-caption); line-height:1.75; color:var(--ink-2)}
+.leo-dock-body .leo-term{margin-bottom:var(--sp-4)}
+.leo-dock-body .leo-term pre{font-size:12px; padding:var(--sp-3)}
+.leo-dock-body .leo-cta{flex-direction:column; align-items:stretch; gap:var(--sp-2)}
+.leo-dock-body .leo-cta .leo-btn{width:100%}
+.leo-dock-x{
+  position:absolute; top:10px; right:8px; z-index:2;
+  width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-pill);
+  color:var(--ink-2); font-size:18px; line-height:1; cursor:pointer; font-family:var(--font-sans);
+}
+.leo-dock-x:hover{background:var(--line); color:var(--ink)}
+.leo-scrim{position:fixed; inset:0; z-index:55; background:rgba(10,10,14,.5); border:0}
+
+/* 入场动效 */
+.leo-dock{opacity:0; transform:translateY(12px); transition:opacity .28s ease, transform .28s ease}
+.leo-dock.is-in{opacity:1; transform:none}
+
+/* —— 移动 / 窄屏（<1200px）：FAB + 底部 sheet —— */
+@media (max-width:1199px){
+  .leo-dock{right:16px; bottom:16px; left:auto}
+  .leo-dock-handle{
+    width:54px; height:54px; padding:0; border-radius:50%;
+    font-size:24px; justify-content:center;
+  }
+  .leo-dock-handle-t{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+  }
+  .leo-dock.is-open{right:0; left:0; bottom:0}
+  .leo-dock-panel{
+    width:100%; max-width:none; border-radius:var(--r-lg) var(--r-lg) 0 0;
+    border-left:0; border-right:0; border-bottom:0;
+    max-height:82vh; overflow-y:auto;
+  }
+  .leo-dock-body{padding-bottom:max(var(--sp-5),env(safe-area-inset-bottom))}
+}
+@media (min-width:1200px){
+  .leo-scrim{display:none}
+}
+
+/* ============================================================
+   P5 · 页脚链接标记
+   ============================================================ */
+.footer-col a.leo-foot{color:var(--leo-ink); font-weight:600}
+.footer-col a.leo-foot:hover{color:var(--leo-ink)}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:960px){
+  .leo-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .leo-split{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .leo-feats{grid-template-columns:1fr; gap:var(--sp-3)}
+  .leo-hide-sm{display:none}
+  .leo-topbar-inner{gap:var(--sp-2); flex-wrap:wrap}
+  .leo-topbar-text{flex:1 1 100%; order:2}
+  .leo-topbar-ico{order:1}
+  .leo-topbar-x{order:1; margin-left:auto}
+  .leo-topbar .leo-btn{order:3; margin-left:26px}
+  .leo-hero-head{gap:var(--sp-3)}
+  .leo-mark{width:38px; height:38px; font-size:19px}
+  .leo-hero h2{font-size:1.375rem}
+  .leo-hero-sub{font-size:1rem}
+  .leo-term pre{font-size:12px; padding:var(--sp-3)}
+  .leo-cta{gap:var(--sp-2)}
+  /* 窄屏放开 nowrap：长 CTA 文案改为折行，避免被 overflow:hidden 裁掉 */
+  .leo-cta .leo-btn{
+    flex:1 1 100%; white-space:normal; text-align:center;
+    height:auto; min-height:46px; padding:12px 16px; font-size:14px; line-height:1.45;
+  }
+  .leo-cta .leo-btn.lg{height:auto; min-height:50px; padding:13px 18px; font-size:15px}
+  .leo-inline{padding:var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .leo-dock{opacity:1; transform:none; transition:none}
+  a.leo-btn,button.leo-btn,.leo-dock-handle{transition:none}
+  .leo-dock-handle:hover{transform:none}
+}

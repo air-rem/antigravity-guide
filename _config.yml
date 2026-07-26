@@ -11,6 +11,23 @@ kramdown:
 
 permalink: pretty
 
+# —— Leonis AI 中转站推广位文案（P1~P5 共用，改这里即可全站生效）——
+leonis:
+  # 唯一跳转短链：所有「可点击」的推广位 CTA 都走它（不带任何 query 参数）
+  # 注意：教学代码块里的 Base URL 必须保持真实域名，不能换短链，否则接不通
+  link: https://i.rtxk.us/i/r37kbkg
+  hero_title: 配好反重力了，模型额度从哪来？
+  hero_sub: >-
+    Leonis AI 中转站把各家大模型的订阅额度，统一成同一个 API 端点。不改代码、不换客户端，
+    只替换一行 Base URL —— Claude、GPT、Gemini、Grok、Antigravity 等 6+ 模型共用一把 sk- 密钥。
+  topbar_lead: 一个端点，抵达所有模型
+  topbar_tail: Claude Code / Codex 换个端点就能跑，Antigravity 模型同样支持
+  inline_title: 配好工具了，模型额度从哪来？
+  inline_desc: >-
+    Leonis AI 中转站把各家大模型的订阅额度统一成同一个 API 端点：官方 CLI 原生直连，
+    不改代码、不换客户端，只替换一行 Base URL；Claude、GPT、Gemini、Grok、Antigravity
+    等 6+ 模型共用一把 sk- 密钥，注册即送体验额度。
+
 plugins:
   - jekyll-relative-links
 
